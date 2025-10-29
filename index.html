@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusOS - HTML Desktop Environment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/windows.css">
+    <link rel="stylesheet" href="css/apps.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/advanced-animations.css">
+    <link rel="stylesheet" href="css/notch.css">
+    <link rel="stylesheet" href="css/breeze-icons.css">
+</head>
+<body>
+    <!-- Челка как в iPhone -->
+    <div class="notch-container">
+        <div class="notch">
+            <div class="notch-time" id="notchTime">14:25</div>
+            <div class="notch-battery">
+                <div class="battery-level">
+                    <div class="battery-fill" id="batteryFill"></div>
+                </div>
+                <span class="battery-percent" id="batteryPercent">85%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран блокировки -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-time" id="lockTime">14:25</div>
+        <div class="lock-date" id="lockDate">Понедельник, 15 января 2025</div>
+        <div class="lock-indicator">Проведите вверх для разблокировки</div>
+        <div class="lock-pad" id="lockPad">
+            <div class="password-input">
+                <input type="password" id="lockPassword" placeholder="Введите пароль" maxlength="4">
+                <button onclick="nexusOS.unlock()">🔓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Рабочий стол -->
+    <div class="desktop" id="desktop">
+        <div class="desktop-icons" id="desktopIcons">
+            <div class="desktop-icon" data-path="/home/user">
+                <div class="icon">🏠</div>
+                <span class="label">Домашняя папка</span>
+            </div>
+            <div class="desktop-icon" data-path="/direct/documents">
+                <div class="icon">📄</div>
+                <span class="label">Документы</span>
+            </div>
+            <div class="desktop-icon" data-app="terminal">
+                <div class="icon">💻</div>
+                <span class="label">Терминал</span>
+            </div>
+            <div class="desktop-icon" data-app="browser">
+                <div class="icon">🌐</div>
+                <span class="label">Браузер</span>
+            </div>
+            <div class="desktop-icon" data-app="fileManager">
+                <div class="icon">📁</div>
+                <span class="label">Файлы</span>
+            </div>
+            <div class="desktop-icon" data-app="wallpaperManager">
+                <div class="icon">🎨</div>
+                <span class="label">Обои</span>
+            </div>
+            <div class="desktop-icon" data-app="videoPlayer">
+                <div class="icon">🎥</div>
+                <span class="label">Видео</span>
+            </div>
+            <div class="desktop-icon" data-app="audioPlayer">
+                <div class="icon">🎵</div>
+                <span class="label">Музыка</span>
+            </div>
+            <div class="desktop-icon" data-app="textEditor">
+                <div class="icon">📝</div>
+                <span class="label">Текст</span>
+            </div>
+            <div class="desktop-icon" data-app="systemSettings">
+                <div class="icon">⚙️</div>
+                <span class="label">Настройки</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контейнер окон -->
+    <div id="windowsContainer"></div>
+
+    <!-- Панель задач -->
+    <div class="panel" id="panel">
+        <button class="app-launcher" id="appLauncher">
+            <div class="honeycomb">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></iv>
+            </div>
+        </button>
+        <div class="taskbar-apps" id="taskbarApps"></div>
+        <div class="system-tray" id="systemTray">
+            <span class="tray-icon" onclick="nexusOS.lockScreen()">🔒</span>
+            <span class="tray-icon">🔊</span>
+            <span class="tray-icon">🌐</span>
+            <span id="clock">00:00:00</span>
+        </div>
+    </div>
+
+    <!-- Меню приложений -->
+    <div class="app-menu" id="appMenu">
+        <div class="app-menu-content">
+            <div class="app-category">
+                <h3>Система</h3>
+                <div class="app-item" data-app="fileManager">
+                    <span class="app-icon">📁</span>
+                    <span class="app-name">Файловый менеджер</span>
+                </div>
+                <div class="app-item" data-app="terminal">
+                    <span class="app-icon">💻</span>
+                    <span class="app-name">Терминал</span>
+                </div>
+                <div class="app-item" data-app="systemSettings">
+                    <span class="app-icon">⚙️</span>
+                    <span class="app-name">Настройки</span>
+                </div>
+            </div>
+            <div class="app-category">
+                <h3>Мультимедиа</h3>
+                <div class="app-item" data-app="wallpaperManager">
+                    <span class="app-icon">🎨</span>
+                    <span class="app-name">Обои</span>
+                </div>
+                <div class="app-item" data-app="videoPlayer">
+                    <span class="app-icon">🎥</span>
+                    <span class="app-name">Видеоплеер</span>
+                </div>
+                <div class="app-item" data-app="audioPlayer">
+                    <span class="app-icon">🎵</span>
+                    <span class="app-name">Аудиоплеер</span>
+                </div>
+                <div class="app-item" data-app="textEditor">
+                    <span class="app-icon">📝</span>
+                    <span class="app-name">Текстовый редактор</span>
+                </div>
+            </div>
+            <div class="app-category">
+                <h3>Интернет</h3>
+                <div class="app-item" data-app="browser">
+                    <span class="app-icon">🌐</span>
+                    <span class="app-name">Браузер</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Кнопки питания как в Windows -->
+        <div class="power-menu">
+            <div class="power-item" onclick="nexusOS.sleep()">
+                <span class="power-icon">💤</span>
+                <span class="power-text">Сон</span>
+            </div>
+            <div class="power-item" onclick="nexusOS.restart()">
+                <span class="power-icon">🔄</span>
+                <span class="power-text">Перезагрузка</span>
+            </div>
+            <div class="power-item" onclick="nexusOS.shutdown()">
+                <span class="power-icon">⏻</span>
+                <span class="power-text">Выключение</span>
+            </div>
+            <div class="power-item" onclick="nexusOS.logout()">
+                <span class="power-icon">👤</span>
+                <span class="power-text">Выйти</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Загрузочный экран -->
+    <div class="boot-screen" id="bootScreen">
+        <div class="boot-logo">NexusOS</div>
+        <div class="boot-progress">
+            <div class="boot-progress-bar"></div>
+        </div>
+        <div class="boot-message">Загрузка системы...</div>
+    </div>
+
+    <script src="js/filesystem.js"></script>
+    <script src="js/windowManager.js"></script>
+    <script src="js/system.js"></script>
+    <script src="js/apps/terminal.js"></script>
+    <script src="js/apps/fileManager.js"></script>
+    <script src="js/apps/browser.js"></script>
+    <script src="js/apps/textEditor.js"></script>
+    <script src="js/apps/wallpaperManager.js"></script>
+    <script src="js/apps/videoPlayer.js"></script>
+    <script src="js/apps/audioPlayer.js"></script>
+</body>
+</html>
